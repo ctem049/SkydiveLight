@@ -1,0 +1,2 @@
+"NSMicrophoneUsageDescription" = "skydivelight sends microphone audio to the selected speech service only during sessions you authorize.";
+"NSScreenCaptureUsageDescription" = "skydivelight shares only the window or display you select for this session.";

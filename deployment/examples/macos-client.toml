@@ -1,0 +1,22 @@
+# skydivelight.app or skydivelight-client on Apple Silicon, macOS 15+.
+# For mutual TLS, set ca, certificate and key.
+[network]
+url = "skydivelight://desktop.example.invalid:7443"
+# ca = "certs/server-ca.pem"
+# certificate = "certs/client.pem"
+# key = "certs/client.key"
+
+[rtc]
+# Omit for the bundled library or the repository's build/macos directory.
+# library = "native/libdatachannel.dylib"
+
+[client]
+platform = "macos"
+target = "display" # "display", "window" or "desktop". Omit to choose the kind in the panel.
+# transport = "source"
+# manual_priority = true
+# show_cursor = false
+# persistent_marks = true
+
+[input]
+# type_paste = false

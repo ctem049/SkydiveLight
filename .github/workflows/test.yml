@@ -1,0 +1,33 @@
+name: Source checks
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  synthetic:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test synthetic inputs and local IPC
+        run: python -B -S -X utf8 -m unittest discover -s tests -t .
+      - name: Build the Windows capture library and synthetic PCM test
+        if: runner.os == 'Windows'
+        run: |
+          cmake -S client/platform/windows/capture/native -B build/windows-capture -A x64 -DSKYDIVELIGHT_TEST_PCM=ON
+          cmake --build build/windows-capture --config Release --parallel 1
+          ctest --test-dir build/windows-capture -C Release --output-on-failure
+      - name: Check codecs with synthetic media
+        run: |
+          python -m pip install --only-binary=:all: av==16.1.0
+          python -m pip check
+          python -B -X utf8 -m unittest tests.windows_capture.test_codecs tests.integration.test_windows_media

@@ -1,0 +1,82 @@
+# Reference for one explicit resident. No implicit failover or GPU selection.
+[network]
+host = "127.0.0.1"
+port = 7443
+ca = "/etc/skydivelight/ca.pem"
+certificate = "/etc/skydivelight/server.pem"
+key = "/etc/skydivelight/server.key"
+
+[rtc]
+library = "/opt/skydivelight/libdatachannel.so"
+reorder_video = true
+
+[server]
+model = "QWEN" # or DEEPSEEK with the corresponding target
+language = "en"
+scale = "auto"
+interpolation = "BILINEAR" # BICUBIC or LANCZOS for fine text
+video_timeout = 3.0
+recent_results = 1
+continuous_task = true  # Set false to end each task on a terminal status.
+early_voice = true
+show_progress = true
+# The server controls which settings can change for each grant.
+editable = ["language", "scale", "thinking", "compaction"]
+# Per-session choices in tokens. The deployed [memory] threshold is always offered.
+compaction_thresholds = [65536, 98304, 131072, 196608, 262144, 327680]
+max_thinking = 512
+# Optional menu suggestions. Other valid client values remain selectable.
+# suggested_thinking = [1, 64, 128, 256, 512]
+client_certificates = ["/etc/skydivelight/client-public.pem"]
+allow_input = false
+allow_overlay = false
+
+# [asr]
+# url = "unix:///run/skydivelight/speech.sock"
+
+# Optional Qwen DP2 with a two-rank engine profile
+# Set both roles to the SAME socket, lease, version and ranks = 2.
+# Keep rank = 0 below and set [background] rank = 1. Independent processes
+# use distinct sockets and rank = 0 for each. No automatic role selection.
+[foreground]
+# ranks = 2
+# runtime_digest = "<digest printed by inference.ipc for this profile>"
+socket = "/run/skydivelight/foreground.sock"
+# To use an explicit private lease, set the same value on both sides.
+# lease = ""
+version = "" # Required. Exact locally verified vLLM version.
+rank = 0
+
+[cli]
+# Install standalone Codex CLI 0.150.1 on the Harness host. Use its absolute path if outside PATH.
+executable = "codex"
+context_window = 1048576
+auto_compact_token_limit = 850000
+
+[observation]
+# Both models target 2 Hz while decoding. Early observations can exceed this rate.
+# hz = 2
+early = true
+change = true
+force = true
+
+[speech]
+silence_ms = 300
+
+# Qwen4 example with a second, independently deployed process at rank 0.
+# For one DeepSeek process, repeat the foreground settings here for a separate session.
+# Omit [background] to share the foreground. To disable compaction, remove
+# [background] and [memory] and set background = false before the first table.
+[background]
+# ranks = 2
+# runtime_digest = "<same digest for DP2>"
+socket = "/run/skydivelight/background.sock"
+# To use an explicit private lease, set the same value on both sides.
+# lease = ""
+version = "" # Required. Exact locally verified vLLM version.
+rank = 0
+
+[memory]
+threshold = 393216
+warning = 327680
+high = 524288

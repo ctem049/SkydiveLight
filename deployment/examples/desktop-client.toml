@@ -1,0 +1,44 @@
+# Client with mutual TLS.
+[network]
+host = "desktop.example.invalid"
+server_name = "desktop.example.invalid"
+port = 7443
+ca = "C:/skydivelight/certs/ca.pem"
+certificate = "C:/skydivelight/certs/client.pem"
+key = "C:/skydivelight/certs/client.key"
+
+[rtc]
+library = "C:/skydivelight/rtc/bin/datachannel.dll"
+
+[client]
+platform = "windows" # The native app must match the physical client.
+# Optional model selector. Uncomment deployment AND both tables below.
+# deployment = "primary"
+target = "window"
+hwnd = 0 # Set the window handle, or choose target = "desktop" and omit hwnd.
+# preferences_path = "C:/skydivelight/settings"
+# transport = "source"
+# manual_priority = true
+# persistent_marks = true
+
+# A named destination inherits the TLS settings from [network]. Give each
+# destination its own model identity.
+# [deployments.primary]
+# model = "QWEN"
+# host = "qwen.example.invalid"
+# server_name = "qwen.example.invalid"
+# port = 7443
+#
+# [deployments.secondary]
+# model = "DEEPSEEK"
+# host = "deepseek.example.invalid"
+# server_name = "deepseek.example.invalid"
+# port = 7443
+
+[encoder]
+# bitrate = 8000000
+# nvenc_preset = "p1"
+
+[input]
+# type_paste = false
+# game_mode = false

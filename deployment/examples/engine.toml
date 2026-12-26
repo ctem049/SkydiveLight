@@ -1,0 +1,35 @@
+# One resident per socket. Create its owner-only directory first (mode 0700).
+[service]
+socket = "/run/skydivelight/foreground.sock"
+# The local lease is created in this directory when omitted on both sides.
+# For a separate host, replace socket with a TCP URL and a shared secret.
+# url = "tcp://127.0.0.1:9000"
+# lease = ""
+# For mutual TLS, use tls:// and set all three files.
+# ca = "certs/harness-ca.pem"
+# certificate = "certs/engine.pem"
+# key = "certs/engine.key"
+
+[model]
+adapter = "qwen"
+weights = "weights/qwen"
+version = "" # Required. Exact locally verified vLLM version.
+
+[engine]
+# Defaults below. Set only continuous_idle_s = 0 to disable all three.
+# continuous_idle_s = 15
+# vision_prefetch = "processor"
+# incremental_worker = true
+ranks = 1
+tp = 1
+max_model_len = 1048576
+# Enable only after reviewing the local tokenizer.
+trust_local_tokenizer = false
+# speculative = "mtp"
+# draft_tokens = 3
+
+[engine.tuning]
+gpu_memory_utilization = 0.90
+
+[sampling]
+thinking = 512

@@ -1,0 +1,19 @@
+# The allocator supplies a fresh display, size, revocation pipe and grant per run.
+[network]
+host = "desktop.example.invalid"
+server_name = "desktop.example.invalid"
+port = 7443
+ca = "certs/ca.pem"
+certificate = "certs/client.pem"
+key = "certs/client.key"
+
+[rtc]
+library = "/usr/local/lib/libdatachannel.so"
+
+[client]
+platform = "linux"
+target = "display"
+# transport = "source"
+
+[encoder]
+# video_codec = "libx264"

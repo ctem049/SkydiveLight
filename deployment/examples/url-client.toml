@@ -1,0 +1,21 @@
+# Enter the server address (host:port) in Settings.
+[network]
+# Settings → Server address can override this locally with preflight enabled.
+# Set server_name separately only if the TLS identity differs from the dial host.
+url = "skydivelight://desktop.example.invalid:7443"
+# ca = "certs/server-ca.pem"
+# certificate = "certs/client.pem"
+# key = "certs/client.key"
+
+[rtc]
+library = "native/datachannel.dll"
+# ice_servers = ["stun:stun.example.invalid:3478"]
+# port_range = [50000, 50100]
+
+[client]
+platform = "windows"
+capture_library = "native/skydivelight_capture.dll"
+target = "desktop"
+# language = "zh"
+# manual_priority = true
+# persistent_marks = true

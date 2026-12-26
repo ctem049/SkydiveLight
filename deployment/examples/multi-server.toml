@@ -1,0 +1,69 @@
+[network]
+url = "skydivelight://127.0.0.1:7443"
+# For remote clients, replace 127.0.0.1 with the server IP.
+# server_name = "desktop.example.invalid"
+# Manual mutual TLS requires all three files and client_certificates.
+# ca = "certs/client-ca.pem"
+# certificate = "certs/server.pem"
+# key = "certs/server.key"
+
+[rtc]
+library = "native/libdatachannel.so"
+reorder_video = true
+
+[server]
+model = "QWEN"
+# client_certificates = ["certs/client.pem"]
+language = "en"
+scale = "auto"
+editable = ["language", "scale", "thinking"]
+max_thinking = 512
+allow_input = false
+allow_overlay = false
+
+[foreground]
+url = "tcp://127.0.0.1:9000"
+# For mutual TLS, use tls:// and set ca, certificate and key.
+# server_name = "engine.example.invalid"
+# ca = "certs/engine-ca.pem"
+# certificate = "certs/harness.pem"
+# key = "certs/harness.key"
+transfer = "auto"
+lease = "" # Required. Generate a private value for this deployment.
+version = "" # Required. Exact locally verified vLLM version.
+rank = 0
+# artifact_digest = "reviewed engine build digest"
+# runtime_digest = "reviewed engine profile digest"
+
+[cli]
+# Install standalone Codex CLI 0.150.1 on the Harness host. Use its absolute path if outside PATH.
+executable = "codex"
+context_window = 1048576
+auto_compact_token_limit = 850000
+
+[observation]
+early = true
+force = true
+
+# By default compaction shares this route's foreground instance. To opt out,
+# set background = false before the first table. Use [background] for a separate instance.
+# Specify its own URL and rank for an independently deployed compatible process.
+# [memory]
+# threshold = 393216
+# warning = 327680
+# high = 524288
+
+# [asr]
+# url = "tcp://127.0.0.1:9500"
+# ca = "certs/speech-ca.pem"
+# certificate = "certs/harness.pem"
+# key = "certs/harness.key"
+# [asr_en] # Optional English override when [asr] is configured.
+# url = "tcp://127.0.0.1:9501"
+
+# Add a second engine to the same Harness.
+[models.DEEPSEEK.foreground]
+url = "tcp://127.0.0.1:9001"
+lease = "" # Match the DeepSeek engine lease.
+version = "" # Match the DeepSeek engine version.
+rank = 0

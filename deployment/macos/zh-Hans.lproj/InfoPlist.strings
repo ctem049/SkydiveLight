@@ -1,0 +1,2 @@
+"NSMicrophoneUsageDescription" = "仅在你授权的会话中，将麦克风音频发送到所选语音服务。";
+"NSScreenCaptureUsageDescription" = "仅共享你为本次会话选择的窗口或显示器。";
