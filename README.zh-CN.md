@@ -47,6 +47,8 @@ https://github.com/user-attachments/assets/424892d5-4990-4fa5-af77-1572f0cd6622
 </tr>
 </table>
 
+<p align="center"><sub>所有演示均以 1× 原速播放。</sub></p>
+
 <a id="highlights"></a>
 
 ## 核心优势

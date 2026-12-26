@@ -47,6 +47,8 @@ https://github.com/user-attachments/assets/424892d5-4990-4fa5-af77-1572f0cd6622
 </tr>
 </table>
 
+<p align="center"><sub>All demos are shown at 1× speed.</sub></p>
+
 <a id="highlights"></a>
 
 ## Highlights
