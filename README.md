@@ -36,12 +36,12 @@ Windows · macOS　 /　 DeepSeek · Qwen4
 <tr>
   <td width="50%" valign="top">
 
-https://github.com/user-attachments/assets/2c68f506-1130-41b1-98b8-3e3f50439605
+https://github.com/user-attachments/assets/c986d823-9808-464f-a338-9f8e08ee6311
 
   </td>
   <td width="50%" valign="top">
 
-https://github.com/user-attachments/assets/11765807-ff85-4246-a330-b51ecd9fb0d6
+https://github.com/user-attachments/assets/424892d5-4990-4fa5-af77-1572f0cd6622
 
   </td>
 </tr>
