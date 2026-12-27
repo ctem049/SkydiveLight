@@ -94,6 +94,16 @@ WebRTC carries screen video and microphone audio. A separate control channel car
 
 [DeepSeek](#deepseek) is the recommended setup. [Qwen4](#qwen4) uses fewer GPUs. See the [deployment guide](docs/deployment.md) for prerequisites.
 
+### Qwen4 · Single-GPU Basalt deployment on Windows
+
+Run the stock client, Harness and Basalt on one Windows PC. The reference setup pairs an RTX 5090 D 32 GB with Qwen4-35B-A3B NVFP4 and Basalt 0.11.0. SenseVoice handles Chinese and English speech on the CPU. The backend accepts new frames during inference, streams actions and resumes from session history.
+
+Follow the [local setup guide](docs/basalt-local.md) and set the Basalt directory and model configuration path in `.skydivelight/basalt.toml`. Run this command from the repository root, confirm the primary display, then select **开始** (Start). You can skip the server and client setup below.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 .\sky.py basalt --monitor primary --stats
+```
+
 <a id="self-host"></a>
 <a id="linux-server"></a>
 <a id="requirements"></a>

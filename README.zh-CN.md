@@ -94,6 +94,16 @@ WebRTC 实时传输屏幕视频和麦克风音频。动作指令和执行回执�
 
 推荐使用 [DeepSeek](#deepseek)。[Qwen4](#qwen4) 所需的 GPU 更少。环境要求见[部署指南](docs/deployment.zh-CN.md)。
 
+### Qwen4 · Windows 单卡 Basalt 部署
+
+一台 Windows 电脑即可运行原版客户端、Harness 和 Basalt。参考配置为 RTX 5090 D 32 GB、Qwen4-35B-A3B NVFP4 和 Basalt 0.11.0。SenseVoice 在 CPU 上识别中英文语音。支持推理中追加画面、流式执行动作和历史续接。
+
+按[本机部署指南](docs/basalt-local.zh-CN.md)准备环境，在 `.skydivelight/basalt.toml` 中填写 Basalt 目录和模型配置路径。然后在仓库根目录运行以下命令，确认主屏后点击「开始」。本机部署可跳过下方的多机安装步骤。
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 .\sky.py basalt --monitor primary --stats
+```
+
 <a id="self-host"></a>
 <a id="linux-server"></a>
 <a id="requirements"></a>
